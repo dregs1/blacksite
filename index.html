@@ -24,6 +24,6 @@
 <ul><li><b>logo:</b> endereço direto da imagem PNG, JPG ou WEBP do canal.</li><li><b>stream:</b> endereço direto da transmissão autorizada (por exemplo, HLS .m3u8).</li><li><b>category:</b> nome da categoria que aparece nos filtros.</li></ul>
 <p>Guarda as alterações no GitHub. O site e o addon Kodi vão buscar a lista atualizada ao mesmo ficheiro.</p></section>
 </main><footer><b>BLACK EAGLE TV</b><span>Utiliza apenas transmissões próprias ou autorizadas.</span><span>© <span id="year"></span></span></footer>
-<div id="modal" class="modal"><div class="modalbox"><button id="close" class="close">✕</button><h3 id="playerTitle">Canal</h3><iframe id="playerFrame" title="Leitor do canal" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe><p id="msg"></p></div></div>
+<div id="modal" class="modal"><div class="modalbox"><button id="close" class="close" aria-label="Fechar leitor">✕</button><div class="player-head"><h3 id="playerTitle">Canal</h3><button id="fullscreenBtn" class="fullscreen-btn" type="button" aria-label="Aumentar ecrã">⛶ Ecrã inteiro</button></div><iframe id="playerFrame" title="Leitor do canal" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; clipboard-read; clipboard-write" allowfullscreen webkitallowfullscreen mozallowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p id="msg" role="status" aria-live="polite"></p></div></div>
 <script src="assets/app.js"></script>
 </body></html>
