@@ -1,5 +1,5 @@
-let data=[],cat='Todos',hls=null;
-const grid=document.querySelector('#grid'),filters=document.querySelector('#filters'),search=document.querySelector('#search'),modal=document.querySelector('#modal'),video=document.querySelector('#video');
+let data=[],cat='Todos';
+const grid=document.querySelector('#grid'),filters=document.querySelector('#filters'),search=document.querySelector('#search'),modal=document.querySelector('#modal'),playerFrame=document.querySelector('#playerFrame');
 async function init(){
   try{
     const r=await fetch('./channels.json',{cache:'no-store'});
@@ -28,8 +28,7 @@ function draw(){
   if(!items.length){grid.textContent='Não existem canais nesta categoria/pesquisa.';return;}
   items.forEach(c=>{
     let b=document.createElement('button');b.className='channel';
-    const name=String(c.name||c.nome||'Canal');
-    const logo=String(c.logo||c.image||'');
+    const name=String(c.name||c.nome||'Canal'),logo=String(c.logo||c.image||'');
     if(logo){let im=document.createElement('img');im.className='logo';im.src=logo;im.alt=name;im.onerror=()=>im.replaceWith(placeholder(name));b.append(im)}
     else b.append(placeholder(name));
     let h=document.createElement('h3');h.textContent=name;let s=document.createElement('small');s.textContent=c.category||c.categoria||'Outros';b.append(h,s);
@@ -42,29 +41,17 @@ function play(c){
   const stream=String(c.stream||c.url||c.link||'').trim();
   document.querySelector('#playerTitle').textContent=name;
   document.querySelector('#msg').textContent='';
+  if(!stream){document.querySelector('#msg').textContent='Este canal não tem endereço configurado no campo stream.';return}
+  // Incorpora a página PHP original. Não extrai nem contorna o leitor/stream do fornecedor.
   modal.classList.add('open');
-  if(hls){hls.destroy();hls=null}
-  video.pause();video.removeAttribute('src');video.load();
-  if(!stream){document.querySelector('#msg').textContent='Este canal não tem link configurado no campo stream do channels.json.';return}
-  // Um URL terminado em .php pode devolver uma playlist HLS.
-  // O HLS.js tenta interpretar a resposta como HLS mesmo que a extensão não seja .m3u8.
-  if(window.Hls&&Hls.isSupported()){
-    hls=new Hls();
-    hls.loadSource(stream);
-    hls.attachMedia(video);
-    hls.on(Hls.Events.ERROR,(_,data)=>{
-      if(data.fatal) document.querySelector('#msg').textContent='Falha na transmissão. Confirma se o URL PHP devolve vídeo/HLS válido e permite acesso a partir deste site (CORS).';
-    });
-  }else{
-    // Safari/iOS pode reproduzir HLS nativamente; outros formatos suportados pelo browser também.
-    video.src=stream;
-    video.play().catch(()=>{});
-  }
+  playerFrame.src='about:blank';
+  requestAnimationFrame(()=>{playerFrame.src=stream});
+  document.querySelector('#msg').textContent='A carregar o leitor original. Se o fornecedor bloquear a incorporação, abre o endereço numa nova página ou pede-lhe um link oficial incorporável.';
 }
 function close(){
-  modal.classList.remove('open');video.pause();
-  if(hls){hls.destroy();hls=null}
-  video.removeAttribute('src');video.load()
+  modal.classList.remove('open');
+  playerFrame.src='about:blank';
+  document.querySelector('#msg').textContent='';
 }
 search.addEventListener('input',draw);
 document.querySelector('#close').onclick=close;
