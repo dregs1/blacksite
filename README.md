@@ -1,23 +1,26 @@
-# BLACK EAGLE TV — Site
+# BLACK EAGLE TV — links de transmissão PHP
 
-## Onde colocar link e imagem
-Na raiz do repositório, abre `channels.json`. Cada canal tem:
-- `name`: nome do canal
-- `category`: categoria
-- `logo`: URL direta da imagem/logótipo (PNG/JPG/WEBP)
-- `stream`: URL direta da transmissão que tens autorização para usar (ex.: HLS `.m3u8`)
+Esta versão mantém a lista de canais em `channels.json`. O campo `stream` pode ser um URL terminado em `.m3u8` ou um endpoint `.php` que devolva uma transmissão compatível, como uma playlist HLS.
 
-Exemplo:
+Exemplo de estrutura:
 ```json
 {
-  "id": "sport-demo",
-  "name": "Canal Desportivo",
-  "category": "Desporto",
-  "logo": "https://teu-dominio.pt/imagens/logo.png",
-  "stream": "https://teu-dominio.pt/live/canal.m3u8"
+  "site_name": "BLACK EAGLE TV",
+  "channels": [
+    {
+      "id": "canal-exemplo",
+      "name": "Nome do Canal",
+      "category": "Desporto",
+      "logo": "https://teu-dominio.pt/logo.png",
+      "stream": "https://teu-dominio.pt/stream.php?id=1"
+    }
+  ]
 }
 ```
-Substitui os valores vazios pelos teus endereços autorizados. Guarda/commita o ficheiro. O site e o addon Kodi usam a mesma lista `channels.json`.
 
-## Publicar
-GitHub → criar repositório → carregar todos os ficheiros → Settings → Pages → Deploy from a branch → `main` / `root`.
+## Importante
+- O URL PHP no campo `stream` tem de devolver vídeo num formato suportado pelo navegador, idealmente HLS.
+- O servidor de transmissão tem de permitir pedidos cross-origin (CORS) quando estiver noutro domínio.
+- Alguns URLs PHP podem exigir cookies, sessão ou cabeçalhos especiais; nesses casos o navegador pode não conseguir reproduzir diretamente.
+- Só uses transmissões próprias ou para as quais tens autorização.
+- O site continua a carregar a lista `channels.json`; não precisa de uma API PHP separada para a lista de canais.
