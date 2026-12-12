@@ -24,6 +24,8 @@
 <ul><li><b>logo:</b> endereço direto da imagem PNG, JPG ou WEBP do canal.</li><li><b>stream:</b> endereço direto da transmissão autorizada (por exemplo, HLS .m3u8).</li><li><b>category:</b> nome da categoria que aparece nos filtros.</li></ul>
 <p>Guarda as alterações no GitHub. O site e o addon Kodi vão buscar a lista atualizada ao mesmo ficheiro.</p></section>
 </main><footer><b>BLACK EAGLE TV</b><span>Utiliza apenas transmissões próprias ou autorizadas.</span><span>© <span id="year"></span></span></footer>
-<div id="modal" class="modal"><div class="modalbox"><button id="close" class="close">✕</button><h3 id="playerTitle">Canal</h3><iframe id="playerFrame" title="Leitor do canal" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p id="msg"></p></div></div>
-<script src="assets/app.js"></script>
+<div id="modal" class="modal"><div class="modalbox"><button id="close" class="close">✕</button><h3 id="playerTitle">Canal</h3><video id="playerVideo" controls playsinline preload="auto" autoplay></video>
+<iframe id="playerFrame" title="Leitor do canal" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<p id="msg" role="status" aria-live="polite"></p></div></div>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>\n<script src="assets/app.js"></script>
 </body></html>
