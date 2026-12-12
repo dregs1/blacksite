@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080c14"><title>BLACK EAGLE TV</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header><a class="brand" href="#"><span class="eagle">BE</span><span>BLACK <b>EAGLE</b><small>TV ONLINE</small></span></a>
+<button id="menuBtn" aria-label="Menu">☰</button><nav id="nav"><a href="#inicio">Início</a><a href="#canais">Canais</a><a href="#sobre">Sobre</a></nav></header>
+<main id="inicio">
+<section class="hero"><div><p class="eyebrow">● PORTAL DE TELEVISÃO ONLINE</p><h1>A tua TV.<br><em>O teu mundo.</em></h1><p>Encontra os teus canais por categoria e abre as transmissões configuradas no portal.</p><a class="cta" href="#canais">VER CANAIS&nbsp; →</a></div><div class="hero-logo"><div class="ring">BE</div><b>BLACK EAGLE TV</b><small>LIVE • WATCH • ENJOY</small></div></section>
+<section class="channels" id="canais"><div class="section-title"><div><p class="eyebrow">PROGRAMAÇÃO</p><h2>Canais disponíveis</h2></div><span id="count">A carregar…</span></div>
+<div class="tools"><input id="search" type="search" placeholder="Pesquisar canal…"><div id="filters"></div></div><div id="grid" class="grid"><p>A carregar canais…</p></div></section>
+<section class="about" id="sobre"><div><p class="eyebrow">BLACK EAGLE TV</p><h2>Atualiza os teus canais<br><em>num só ficheiro.</em></h2></div><p>Para adicionar ou alterar um canal, edita o ficheiro <code>channels.json</code> na raiz do site. Aí podes colocar o nome, categoria, endereço da imagem/logótipo e endereço da transmissão que tens autorização para utilizar.</p></section>
+<section class="guide" id="como-editar"><h2>Onde colocar os links e as imagens</h2><p>Abre <code>channels.json</code> no GitHub e edita os campos de cada canal:</p>
+<pre><code>{
+  "id": "canal-exemplo",
+  "name": "Nome do Canal",
+  "category": "Desporto",
+  "logo": "https://teusite.pt/imagens/canal.png",
+  "stream": "https://teusite.pt/transmissao.m3u8"
+}</code></pre>
+<ul><li><b>logo:</b> endereço direto da imagem PNG, JPG ou WEBP do canal.</li><li><b>stream:</b> endereço direto da transmissão autorizada (por exemplo, HLS .m3u8).</li><li><b>category:</b> nome da categoria que aparece nos filtros.</li></ul>
+<p>Guarda as alterações no GitHub. O site e o addon Kodi vão buscar a lista atualizada ao mesmo ficheiro.</p></section>
+</main><footer><b>BLACK EAGLE TV</b><span>Utiliza apenas transmissões próprias ou autorizadas.</span><span>© <span id="year"></span></span></footer>
+<div id="modal" class="modal"><div class="modalbox"><button id="close" class="close">✕</button><h3 id="playerTitle">Canal</h3><video id="video" controls playsinline></video><p id="msg"></p></div></div>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script><script src="assets/app.js"></script>
+</body></html>
