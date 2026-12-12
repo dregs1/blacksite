@@ -1,5 +1,5 @@
 let data=[],cat='Todos',hlsInstance=null;
-const grid=document.querySelector('#grid'),filters=document.querySelector('#filters'),search=document.querySelector('#search'),modal=document.querySelector('#modal'),playerFrame=document.querySelector('#playerFrame'),playerVideo=document.querySelector('#playerVideo'),msg=document.querySelector('#msg');
+const grid=document.querySelector('#grid'),filters=document.querySelector('#filters'),search=document.querySelector('#search'),modal=document.querySelector('#modal'),playerFrame=document.querySelector('#playerFrame'),playerVideo=document.querySelector('#playerVideo'),msg=document.querySelector('#msg'),openOriginal=document.querySelector('#openOriginal');
 async function init(){
   try{
     const r=await fetch('./channels.json',{cache:'no-store'});
@@ -41,6 +41,7 @@ function resetPlayers(){
   playerVideo.pause();playerVideo.removeAttribute('src');playerVideo.load();
   playerVideo.style.display='none';
   playerFrame.src='about:blank';playerFrame.style.display='none';
+  if(openOriginal){openOriginal.hidden=true;openOriginal.removeAttribute('href');}
 }
 function play(c){
   const name=String(c.name||c.nome||'Canal');
@@ -83,7 +84,8 @@ function play(c){
     // Páginas PHP/players externos continuam incorporados sem tentar alterar o seu conteúdo.
     playerFrame.style.display='block';
     playerFrame.src=stream;
-    msg.textContent='Leitor externo carregado. Se houver imagem mas não som, confirma o volume dentro do próprio leitor; por segurança do navegador, esta página não consegue alterar o áudio de um iframe de outro domínio.';
+    if(openOriginal){openOriginal.href=stream;openOriginal.hidden=false;}
+    msg.textContent='Este canal usa um leitor externo. No vídeo, toca em “CLICK HERE TO UNMUTE” ou no ícone do altifalante. Se o botão não responder dentro do site, usa “Abrir leitor original com som”. O site não consegue retirar o modo silencioso de um leitor alojado noutro domínio.';
   }
 }
 function close(){
