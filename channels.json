@@ -2,11 +2,11 @@
   "site_name": "BLACK EAGLE TV",
   "channels": [
     {
-      "id": "canal-1",
-      "name": "Canal 1",
-      "category": "Desporto",
-      "logo": "",
-      "stream": ""
+  "id": "sporttv1",
+  "name": "SPORT TV 1",
+  "category": "Desporto",
+  "logo": "URL_DA_IMAGEM",
+  "stream": "URL_DA_TRANSMISSAO_AUTORIZADA"
     },
     {
       "id": "canal-2",
@@ -18,14 +18,14 @@
     {
       "id": "canal-3",
       "name": "Canal 3",
-      "category": "Portugal",
+      "category": "Desporto",
       "logo": "",
       "stream": ""
     },
     {
       "id": "canal-4",
       "name": "Canal 4",
-      "category": "Notícias",
+      "category": "Desporto",
       "logo": "",
       "stream": ""
     }
